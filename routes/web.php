@@ -1,5 +1,12 @@
 <?php
 
+use App\Http\Controllers\StudentController;
+use App\Http\Controllers\RouteAssignmentController;
+use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\AbsenceNoticeController;
+use App\Http\Controllers\VehicleController;
+use App\Http\Controllers\DevelopmentController;
+use App\Http\Controllers\TransportRequestController;
 use App\Http\Controllers\RouteReportController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SchoolRouteController;
@@ -31,5 +38,48 @@ Route::resource('routes', SchoolRouteController::class)
 Route::get('/reports/routes/pdf', [RouteReportController::class, 'download'])
     ->middleware(['auth', 'role:administrator'])
     ->name('reports.routes.pdf');
+
+Route::middleware(['auth', 'role:guardian'])->group(function () {
+    Route::get('/students', [StudentController::class, 'index'])
+        ->name('students.index');
+
+    Route::get('/students/create', [StudentController::class, 'create'])
+        ->name('students.create');
+
+    Route::post('/students', [StudentController::class, 'store'])
+        ->name('students.store');
+
+    Route::get('/absences', [AbsenceNoticeController::class, 'guardianIndex'])->name('absences.index');
+    Route::post('/absences', [AbsenceNoticeController::class, 'store'])->name('absences.store');
+});
+
+Route::middleware(['auth', 'role:administrator'])->group(function () {
+    Route::get('/assignments', [RouteAssignmentController::class, 'index'])->name('assignments.index');
+    Route::post('/assignments', [RouteAssignmentController::class, 'store'])->name('assignments.store');
+    Route::delete('/assignments/{assignment}', [RouteAssignmentController::class, 'destroy'])->name('assignments.destroy');
+    Route::patch('/requests/{transportRequest}', [TransportRequestController::class, 'review'])->name('requests.review');
+});
+
+Route::middleware(['auth', 'role:guardian,driver,monitor,administrator'])->group(function () {
+    Route::get('/requests', [TransportRequestController::class, 'index'])->name('requests.index');
+});
+
+Route::middleware(['auth', 'role:guardian,driver,monitor'])->group(function () {
+    Route::post('/requests', [TransportRequestController::class, 'store'])->name('requests.store');
+});
+
+Route::middleware(['auth', 'role:administrator,monitor'])->group(function () {
+    Route::get('/attendance', [AttendanceController::class, 'index'])->name('attendance.index');
+    Route::post('/attendance', [AttendanceController::class, 'store'])->name('attendance.store');
+    Route::get('/absence-notices', [AbsenceNoticeController::class, 'monitorIndex'])->name('absences.monitor');
+    Route::patch('/absence-notices/{absenceNotice}', [AbsenceNoticeController::class, 'resolve'])->name('absences.resolve');
+    Route::get('/developments', [DevelopmentController::class, 'index'])->name('developments.index');
+    Route::post('/developments', [DevelopmentController::class, 'store'])->name('developments.store');
+});
+
+Route::middleware(['auth', 'role:driver'])->group(function () {
+    Route::get('/vehicle', [VehicleController::class, 'edit'])->name('vehicle.edit');
+    Route::put('/vehicle', [VehicleController::class, 'update'])->name('vehicle.update');
+});
 
 require __DIR__.'/auth.php';

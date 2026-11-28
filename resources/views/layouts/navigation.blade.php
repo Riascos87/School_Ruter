@@ -24,11 +24,64 @@
         Nueva ruta
     </x-nav-link>
 
+    <x-nav-link :href="route('assignments.index')" :active="request()->routeIs('assignments.*')">
+        Asignaciones
+    </x-nav-link>
+
+    <x-nav-link :href="route('attendance.index')" :active="request()->routeIs('attendance.*')">
+        Asistencia
+    </x-nav-link>
+
+    <x-nav-link :href="route('absences.monitor')" :active="request()->routeIs('absences.monitor')">
+        Ausencias
+    </x-nav-link>
+
+    <x-nav-link :href="route('developments.index')" :active="request()->routeIs('developments.*')">
+        Novedades
+    </x-nav-link>
+
+    <x-nav-link :href="route('requests.index')" :active="request()->routeIs('requests.*')">
+        Solicitudes
+    </x-nav-link>
+
     <a href="{{ route('reports.routes.pdf') }}"
         class="inline-flex items-center border-b-2 border-transparent px-1 pt-1 text-sm font-medium text-gray-500 hover:text-gray-700">
         Reporte PDF
     </a>
 @endif
+                    @if (Auth::user()->role === 'guardian')
+                        <x-nav-link :href="route('students.index')" :active="request()->routeIs('students.*')">
+                            Mis estudiantes
+                        </x-nav-link>
+                        <x-nav-link :href="route('absences.index')" :active="request()->routeIs('absences.index')">
+                            Avisar ausencia
+                        </x-nav-link>
+                        <x-nav-link :href="route('requests.index')" :active="request()->routeIs('requests.*')">
+                            Solicitudes
+                        </x-nav-link>
+                    @endif
+                    @if (Auth::user()->role === 'monitor')
+                        <x-nav-link :href="route('attendance.index')" :active="request()->routeIs('attendance.*')">
+                            Asistencia
+                        </x-nav-link>
+                        <x-nav-link :href="route('absences.monitor')" :active="request()->routeIs('absences.monitor')">
+                            Ausencias
+                        </x-nav-link>
+                        <x-nav-link :href="route('developments.index')" :active="request()->routeIs('developments.*')">
+                            Novedades
+                        </x-nav-link>
+                        <x-nav-link :href="route('requests.index')" :active="request()->routeIs('requests.*')">
+                            Solicitudes
+                        </x-nav-link>
+                    @endif
+                    @if (Auth::user()->role === 'driver')
+                        <x-nav-link :href="route('vehicle.edit')" :active="request()->routeIs('vehicle.*')">
+                            Mi vehículo
+                        </x-nav-link>
+                        <x-nav-link :href="route('requests.index')" :active="request()->routeIs('requests.*')">
+                            Solicitudes
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 

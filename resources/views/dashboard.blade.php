@@ -1,17 +1,6 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
-
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    {{ __("You're logged in!") }}
-                </div>
-            </div>
-        </div>
-    </div>
-</x-app-layout>
+<x-app-layout><x-slot name="header"><h2 class="text-xl font-semibold text-gray-800">Panel de {{ auth()->user()->role }}</h2></x-slot><div class="py-8"><div class="mx-auto max-w-6xl sm:px-6 lg:px-8"><div class="mb-6 rounded-lg bg-indigo-700 p-6 text-white"><p class="text-lg">Bienvenido, {{ auth()->user()->name }}.</p><p class="text-indigo-100">Gestiona las acciones disponibles según tu rol.</p></div><div class="grid gap-5 md:grid-cols-3">
+@if(auth()->user()->role === 'administrator')<a class="rounded-lg bg-white p-6 shadow" href="{{ route('routes.index') }}"><h3 class="font-bold">Rutas</h3><p class="mt-2 text-sm text-slate-600">Crear y administrar rutas.</p></a><a class="rounded-lg bg-white p-6 shadow" href="{{ route('assignments.index') }}"><h3 class="font-bold">Asignaciones</h3><p class="mt-2 text-sm text-slate-600">Relacionar estudiantes y rutas.</p></a><a class="rounded-lg bg-white p-6 shadow" href="{{ route('reports.routes.pdf') }}"><h3 class="font-bold">Reporte PDF</h3><p class="mt-2 text-sm text-slate-600">Descargar informe.</p></a>
+@elseif(auth()->user()->role === 'guardian')<a class="rounded-lg bg-white p-6 shadow" href="{{ route('students.index') }}"><h3 class="font-bold">Mis estudiantes</h3></a><a class="rounded-lg bg-white p-6 shadow" href="{{ route('absences.index') }}"><h3 class="font-bold">Ausencias</h3></a>
+@elseif(auth()->user()->role === 'monitor')<a class="rounded-lg bg-white p-6 shadow" href="{{ route('attendance.index') }}"><h3 class="font-bold">Asistencia</h3></a><a class="rounded-lg bg-white p-6 shadow" href="{{ route('developments.index') }}"><h3 class="font-bold">Novedades</h3></a>
+@elseif(auth()->user()->role === 'driver')<a class="rounded-lg bg-white p-6 shadow" href="{{ route('vehicle.edit') }}"><h3 class="font-bold">Mi vehículo</h3></a><a class="rounded-lg bg-white p-6 shadow" href="{{ route('requests.index') }}"><h3 class="font-bold">Solicitudes</h3></a>@endif
+</div></div></div></x-app-layout>

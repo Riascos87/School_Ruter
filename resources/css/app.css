@@ -1,3 +1,8 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.client-validated :invalid {
+    border-color: #dc2626;
+    outline-color: #dc2626;
+}
