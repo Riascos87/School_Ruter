@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\RouteReportController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SchoolRouteController;
 use Illuminate\Support\Facades\Route;
@@ -24,6 +25,11 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::resource('routes', SchoolRouteController::class)
+    ->parameters(['routes' => 'schoolRoute'])
     ->middleware(['auth', 'role:administrator']);
+
+Route::get('/reports/routes/pdf', [RouteReportController::class, 'download'])
+    ->middleware(['auth', 'role:administrator'])
+    ->name('reports.routes.pdf');
 
 require __DIR__.'/auth.php';

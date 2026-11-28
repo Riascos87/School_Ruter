@@ -15,6 +15,20 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    @if (Auth::user()->role === 'administrator')
+    <x-nav-link :href="route('routes.index')" :active="request()->routeIs('routes.*')">
+        Rutas
+    </x-nav-link>
+
+    <x-nav-link :href="route('routes.create')" :active="request()->routeIs('routes.create')">
+        Nueva ruta
+    </x-nav-link>
+
+    <a href="{{ route('reports.routes.pdf') }}"
+        class="inline-flex items-center border-b-2 border-transparent px-1 pt-1 text-sm font-medium text-gray-500 hover:text-gray-700">
+        Reporte PDF
+    </a>
+@endif
                 </div>
             </div>
 
