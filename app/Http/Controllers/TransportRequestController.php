@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\SchoolRoute;
 use App\Models\TransportRequest;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -27,6 +29,9 @@ class TransportRequestController extends Controller
         return view('requests.index', [
             'requests' => $query->paginate(20),
             'availableTypes' => self::TYPES[$user->role] ?? [],
+            'availableRoutes' => $user->role === 'monitor'
+                ? SchoolRoute::query()->whereNull('monitor_id')->orderBy('name')->get()
+                : collect(),
         ]);
     }
 
@@ -35,6 +40,7 @@ class TransportRequestController extends Controller
         $data = $request->validate([
             'type' => ['required', 'in:driver_route,driver_monitor,monitor_route,monitor_driver,student_route'],
             'direction' => ['nullable', 'in:outbound,return'],
+            'school_route_id' => ['nullable', 'integer', 'exists:school_routes,id'],
             'note' => ['nullable', 'string', 'max:1000'],
         ]);
 
@@ -43,10 +49,22 @@ class TransportRequestController extends Controller
             throw ValidationException::withMessages(['type' => 'No puedes crear este tipo de solicitud.']);
         }
 
+        $details = ['direction' => $data['direction'] ?? null, 'note' => $data['note'] ?? null];
+        if ($data['type'] === 'monitor_driver') {
+            $route = SchoolRoute::query()->whereNull('monitor_id')->find($data['school_route_id']);
+            if (! $route) {
+                throw ValidationException::withMessages(['school_route_id' => 'Selecciona una ruta disponible para monitor.']);
+            }
+            if (SchoolRoute::query()->where('monitor_id', $request->user()->id)->where('direction', $route->direction)->exists()) {
+                throw ValidationException::withMessages(['school_route_id' => 'Ya tienes una ruta asignada en esta dirección.']);
+            }
+            $details = ['route_id' => $route->id, 'route_name' => $route->name, 'direction' => $route->direction, 'note' => $data['note'] ?? null];
+        }
+
         TransportRequest::create([
             'requester_id' => $request->user()->id,
             'type' => $data['type'],
-            'details' => ['direction' => $data['direction'] ?? null, 'note' => $data['note'] ?? null],
+            'details' => $details,
         ]);
 
         return back()->with('success', 'Solicitud enviada al administrador.');
@@ -59,11 +77,29 @@ class TransportRequestController extends Controller
             'review_note' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        $transportRequest->update([
-            'status' => $data['status'],
-            'review_note' => $data['review_note'] ?? null,
-            'reviewed_by' => $request->user()->id,
-        ]);
+        DB::transaction(function () use ($request, $transportRequest, $data): void {
+            $transportRequest->refresh();
+            if ($transportRequest->status !== 'pending') {
+                throw ValidationException::withMessages(['status' => 'Esta solicitud ya fue revisada.']);
+            }
+
+            if ($data['status'] === 'approved' && $transportRequest->type === 'monitor_driver') {
+                $route = SchoolRoute::query()->lockForUpdate()->find($transportRequest->details['route_id'] ?? null);
+                if (! $route || $route->monitor_id) {
+                    throw ValidationException::withMessages(['status' => 'La ruta ya no está disponible para asignar monitor.']);
+                }
+                if (SchoolRoute::query()->where('monitor_id', $transportRequest->requester_id)->where('direction', $route->direction)->exists()) {
+                    throw ValidationException::withMessages(['status' => 'El monitor ya tiene una ruta en esta dirección.']);
+                }
+                $route->update(['monitor_id' => $transportRequest->requester_id]);
+            }
+
+            $transportRequest->update([
+                'status' => $data['status'],
+                'review_note' => $data['review_note'] ?? null,
+                'reviewed_by' => $request->user()->id,
+            ]);
+        });
 
         return back()->with('success', 'Solicitud actualizada.');
     }

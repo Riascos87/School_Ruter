@@ -3,10 +3,7 @@
         <div class="flex items-center justify-between">
             <h2 class="text-xl font-semibold text-gray-800">Rutas escolares</h2>
 
-            <a href="{{ route('routes.create') }}"
-                class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">
-                Crear ruta
-            </a>
+            <a href="{{ route('routes.create') }}" class="sr-primary">Crear ruta →</a>
         </div>
     </x-slot>
 
@@ -18,7 +15,7 @@
                 </div>
             @endif
 
-            <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg">
+            <div class="sr-card overflow-hidden">
                 @if ($routes->isEmpty())
                     <p class="p-6 text-gray-600">
                         Aún no hay rutas creadas.

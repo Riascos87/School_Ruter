@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ $title ?? 'Acceso | School Route Tracker' }}</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -14,17 +14,22 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
+    <body class="antialiased">
+        <main class="sr-guest">
+            <div class="sr-auth-shell">
+                <aside class="sr-auth-intro">
+                    <a class="sr-brand" href="{{ route('home') }}">
+                        <img src="{{ asset('images/school-route-tracker-logo.jpeg') }}" alt="Logo School Route Tracker">
+                        <span>School Route<br><strong>Tracker</strong></span>
+                    </a>
+                    <h2 class="mt-16 text-3xl font-extrabold leading-tight">Rutas más claras.<br>Comunidad más conectada.</h2>
+                    <p class="mt-5">Gestiona recorridos, asistencia, novedades y solicitudes escolares desde un solo lugar.</p>
+                    <p class="mt-12 text-sm text-blue-100">● Plataforma de transporte escolar</p>
+                </aside>
+                <section class="sr-auth-form">
+                    {{ $slot }}
+                </section>
             </div>
-
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
-            </div>
-        </div>
+        </main>
     </body>
 </html>

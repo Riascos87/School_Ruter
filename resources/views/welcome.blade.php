@@ -1,4 +1,38 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>School Ruter</title>@vite(['resources/css/app.css', 'resources/js/app.js'])</head>
-<body class="bg-slate-50 text-slate-900"><header class="border-b bg-white"><nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5"><a class="text-xl font-bold text-indigo-700" href="{{ route('home') }}">School Ruter</a><div class="flex gap-4">@auth<a class="rounded bg-indigo-600 px-4 py-2 text-sm font-semibold text-white" href="{{ route('dashboard') }}">Mi panel</a>@else<a class="px-4 py-2 text-sm font-semibold text-slate-700" href="{{ route('login') }}">Iniciar sesión</a><a class="rounded bg-indigo-600 px-4 py-2 text-sm font-semibold text-white" href="{{ route('register') }}">Registrarme</a>@endauth</div></nav></header>
-<main><section class="bg-gradient-to-br from-indigo-700 to-blue-600 px-6 py-24 text-white"><div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:items-center"><div><p class="mb-3 font-semibold tracking-widest text-indigo-100">TRANSPORTE ESCOLAR CONECTADO</p><h1 class="text-4xl font-bold leading-tight md:text-5xl">Cada estudiante, una ruta más segura.</h1><p class="mt-5 max-w-xl text-lg text-indigo-100">Gestiona rutas, conductores, asistencia, ausencias y novedades desde una misma plataforma.</p><div class="mt-8 flex gap-4"><a class="rounded bg-white px-5 py-3 font-semibold text-indigo-700" href="{{ route('register') }}">Crear cuenta</a><a class="rounded border border-white px-5 py-3 font-semibold" href="{{ route('login') }}">Acceder</a></div></div><div class="grid grid-cols-2 gap-4 rounded-2xl bg-white/10 p-8 shadow-xl"><div class="rounded-xl bg-white/10 p-5 text-center">🚌<p class="mt-2 font-semibold">Rutas</p></div><div class="rounded-xl bg-white/10 p-5 text-center">✓<p class="mt-2 font-semibold">Asistencia</p></div><div class="rounded-xl bg-white/10 p-5 text-center">🔔<p class="mt-2 font-semibold">Novedades</p></div><div class="rounded-xl bg-white/10 p-5 text-center">📄<p class="mt-2 font-semibold">PDF</p></div></div></div></section><section class="mx-auto max-w-6xl px-6 py-16"><h2 class="text-center text-3xl font-bold">Una plataforma para toda la comunidad</h2><div class="mt-10 grid gap-6 md:grid-cols-4"><article class="rounded-xl bg-white p-6 shadow-sm"><h3 class="font-bold">Administración</h3><p class="mt-2 text-sm text-slate-600">Rutas, asignaciones y reportes.</p></article><article class="rounded-xl bg-white p-6 shadow-sm"><h3 class="font-bold">Conductores</h3><p class="mt-2 text-sm text-slate-600">Vehículos y solicitudes.</p></article><article class="rounded-xl bg-white p-6 shadow-sm"><h3 class="font-bold">Monitores</h3><p class="mt-2 text-sm text-slate-600">Asistencia y novedades.</p></article><article class="rounded-xl bg-white p-6 shadow-sm"><h3 class="font-bold">Acudientes</h3><p class="mt-2 text-sm text-slate-600">Estudiantes y ausencias.</p></article></div></section></main></body></html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>School Route Tracker</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body>
+    <main>
+        <section class="sr-hero">
+            <nav class="sr-hero-nav">
+                <a class="sr-brand" href="{{ route('home') }}"><img src="{{ asset('images/school-route-tracker-logo.jpeg') }}" alt="Logo"><span>School Route<br><strong>Tracker</strong></span></a>
+                <div class="sr-hero-nav-links">
+                    <a href="#beneficios">Beneficios</a><a href="#como-funciona">Cómo funciona</a>
+                    @auth <a href="{{ route('dashboard') }}">Mi panel</a> @else <a href="{{ route('login') }}">Iniciar sesión</a> @endauth
+                </div>
+            </nav>
+            <div class="sr-hero-content">
+                <div>
+                    <p class="sr-eyebrow">TRANSPORTE ESCOLAR ORGANIZADO</p>
+                    <h1>El recorrido escolar,<br><span>siempre claro.</span></h1>
+                    <p class="sr-hero-copy">Conectamos estudiantes, acudientes, conductores y monitores con una gestión sencilla de cada recorrido.</p>
+                    <div class="sr-hero-actions">@auth <a class="sr-primary" href="{{ route('dashboard') }}">Ir a mi panel →</a> @else <a class="sr-primary" href="{{ route('register') }}">Crear una cuenta →</a><a class="sr-quiet" href="{{ route('login') }}">Ya tengo cuenta</a> @endauth</div>
+                    <p class="mt-7 text-sm text-blue-100"><span class="mr-2 inline-block h-2 w-2 rounded-full bg-green-400"></span> Un espacio organizado para toda la comunidad escolar</p>
+                </div>
+                <aside class="sr-route-preview" aria-label="Vista previa de una ruta escolar">
+                    <div class="sr-preview-top"><span>RECORRIDO ESCOLAR</span><span class="sr-live">● Ruta activa</span></div>
+                    <div class="sr-route-map"><i class="sr-stop a"></i><i class="sr-stop b"></i><i class="sr-stop c"></i></div>
+                    <div class="sr-preview-info"><div><small>Ruta</small><b>Suba · IDEMAG</b></div><div><small>Estado</small><b class="text-green-700">En recorrido</b></div></div>
+                </aside>
+            </div>
+        </section>
+        <section id="beneficios" class="sr-section"><div class="sr-section-inner"><div class="sr-section-title"><p class="sr-eyebrow text-blue-600">TODO EN UN SOLO LUGAR</p><h2>Una plataforma para toda la comunidad</h2><p>Las acciones cambian según el rol, manteniendo la información organizada y segura.</p></div><div class="sr-benefits"><article class="sr-benefit"><span class="sr-number">01</span><h3>Rutas organizadas</h3><p>Administra conductores, monitores, recorridos y asignaciones desde un panel unificado.</p></article><article class="sr-benefit"><span class="sr-number">02</span><h3>Asistencia visible</h3><p>Registra presentes y ausentes por ruta para dar seguimiento a cada jornada.</p></article><article class="sr-benefit"><span class="sr-number">03</span><h3>Comunicación directa</h3><p>Gestiona solicitudes y novedades de toda la comunidad escolar.</p></article></div></div></section>
+        <section id="como-funciona" class="sr-section sr-section-alt"><div class="sr-section-inner"><div class="sr-section-title"><p class="sr-eyebrow text-blue-600">EMPIEZA EN MINUTOS</p><h2>Así funciona School Route Tracker</h2></div><div class="sr-benefits"><article class="sr-benefit"><span class="sr-number">1</span><h3>Registra tu cuenta</h3><p>Elige tu perfil y completa la información solicitada.</p></article><article class="sr-benefit"><span class="sr-number">2</span><h3>Accede a tu panel</h3><p>Consulta las acciones disponibles de acuerdo con tu rol.</p></article><article class="sr-benefit"><span class="sr-number">3</span><h3>Mantén todo al día</h3><p>Gestiona datos, asistencia, ausencias y solicitudes.</p></article></div></div></section>
+        <section class="sr-cta"><h2>Empieza a organizar tus rutas.</h2><p>Crea tu cuenta y centraliza la gestión del transporte escolar.</p><a class="sr-primary" href="{{ auth()->check() ? route('dashboard') : route('register') }}">{{ auth()->check() ? 'Ir a mi panel' : 'Comenzar registro' }} →</a></section>
+    </main>
+</body>
+</html>

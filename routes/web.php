@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\StudentPortalController;
 use App\Http\Controllers\RouteAssignmentController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\AbsenceNoticeController;
+use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\VehicleController;
 use App\Http\Controllers\DevelopmentController;
 use App\Http\Controllers\TransportRequestController;
@@ -53,7 +55,13 @@ Route::middleware(['auth', 'role:guardian'])->group(function () {
     Route::post('/absences', [AbsenceNoticeController::class, 'store'])->name('absences.store');
 });
 
+Route::middleware(['auth', 'role:student'])->group(function () {
+    Route::get('/my-route', [StudentPortalController::class, 'index'])->name('student.portal');
+});
+
 Route::middleware(['auth', 'role:administrator'])->group(function () {
+    Route::get('/community', [CommunityController::class, 'index'])->name('community.index');
+    Route::patch('/community/{user}/status', [CommunityController::class, 'updateStatus'])->name('community.status');
     Route::get('/assignments', [RouteAssignmentController::class, 'index'])->name('assignments.index');
     Route::post('/assignments', [RouteAssignmentController::class, 'store'])->name('assignments.store');
     Route::delete('/assignments/{assignment}', [RouteAssignmentController::class, 'destroy'])->name('assignments.destroy');

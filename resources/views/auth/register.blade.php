@@ -1,4 +1,6 @@
 <x-guest-layout>
+    <h1>Crea tu cuenta</h1>
+    <p class="mb-6 text-sm text-gray-600">Completa tus datos para unirte a la comunidad escolar.</p>
     <form method="POST" action="{{ route('register') }}">
         @csrf
 

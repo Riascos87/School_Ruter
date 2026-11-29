@@ -1,6 +1,21 @@
-<x-app-layout><x-slot name="header"><h2 class="text-xl font-semibold text-gray-800">Panel de {{ auth()->user()->role }}</h2></x-slot><div class="py-8"><div class="mx-auto max-w-6xl sm:px-6 lg:px-8"><div class="mb-6 rounded-lg bg-indigo-700 p-6 text-white"><p class="text-lg">Bienvenido, {{ auth()->user()->name }}.</p><p class="text-indigo-100">Gestiona las acciones disponibles según tu rol.</p></div><div class="grid gap-5 md:grid-cols-3">
-@if(auth()->user()->role === 'administrator')<a class="rounded-lg bg-white p-6 shadow" href="{{ route('routes.index') }}"><h3 class="font-bold">Rutas</h3><p class="mt-2 text-sm text-slate-600">Crear y administrar rutas.</p></a><a class="rounded-lg bg-white p-6 shadow" href="{{ route('assignments.index') }}"><h3 class="font-bold">Asignaciones</h3><p class="mt-2 text-sm text-slate-600">Relacionar estudiantes y rutas.</p></a><a class="rounded-lg bg-white p-6 shadow" href="{{ route('reports.routes.pdf') }}"><h3 class="font-bold">Reporte PDF</h3><p class="mt-2 text-sm text-slate-600">Descargar informe.</p></a>
-@elseif(auth()->user()->role === 'guardian')<a class="rounded-lg bg-white p-6 shadow" href="{{ route('students.index') }}"><h3 class="font-bold">Mis estudiantes</h3></a><a class="rounded-lg bg-white p-6 shadow" href="{{ route('absences.index') }}"><h3 class="font-bold">Ausencias</h3></a>
-@elseif(auth()->user()->role === 'monitor')<a class="rounded-lg bg-white p-6 shadow" href="{{ route('attendance.index') }}"><h3 class="font-bold">Asistencia</h3></a><a class="rounded-lg bg-white p-6 shadow" href="{{ route('developments.index') }}"><h3 class="font-bold">Novedades</h3></a>
-@elseif(auth()->user()->role === 'driver')<a class="rounded-lg bg-white p-6 shadow" href="{{ route('vehicle.edit') }}"><h3 class="font-bold">Mi vehículo</h3></a><a class="rounded-lg bg-white p-6 shadow" href="{{ route('requests.index') }}"><h3 class="font-bold">Solicitudes</h3></a>@endif
-</div></div></div></x-app-layout>
+<x-app-layout>
+    <x-slot name="header"><h2 class="text-xl font-extrabold">Panel de {{ ucfirst(auth()->user()->role) }}</h2></x-slot>
+    <div class="py-8"><div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <section class="sr-dashboard-banner"><p class="text-lg font-bold">Hola, {{ auth()->user()->name }}.</p><p>Estas son las acciones disponibles para tu perfil dentro de School Route Tracker.</p></section>
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+        @if(auth()->user()->role === 'administrator')
+            <a class="sr-action-card" href="{{ route('routes.index') }}"><span>🚌</span><h3>Rutas</h3><p>Crear y administrar recorridos.</p></a><a class="sr-action-card" href="{{ route('assignments.index') }}"><span>↔</span><h3>Asignaciones</h3><p>Relacionar estudiantes y rutas.</p></a><a class="sr-action-card" href="{{ route('reports.routes.pdf') }}"><span>▣</span><h3>Reporte PDF</h3><p>Descargar el informe de rutas.</p></a>
+        @elseif(auth()->user()->role === 'guardian')
+            <a class="sr-action-card" href="{{ route('students.index') }}"><span>◎</span><h3>Mis estudiantes</h3><p>Registra y consulta a tus estudiantes.</p></a><a class="sr-action-card" href="{{ route('absences.index') }}"><span>!</span><h3>Ausencias</h3><p>Informa una ausencia con anticipación.</p></a><a class="sr-action-card" href="{{ route('requests.index') }}"><span>✉</span><h3>Solicitudes</h3><p>Envía y consulta solicitudes.</p></a>
+        @elseif(auth()->user()->role === 'monitor')
+            <a class="sr-action-card" href="{{ route('attendance.index') }}"><span>✓</span><h3>Asistencia</h3><p>Registra la asistencia diaria.</p></a><a class="sr-action-card" href="{{ route('developments.index') }}"><span>⚑</span><h3>Novedades</h3><p>Reporta novedades del recorrido.</p></a><a class="sr-action-card" href="{{ route('requests.index') }}"><span>✉</span><h3>Solicitudes</h3><p>Gestiona tus solicitudes.</p></a>
+        @elseif(auth()->user()->role === 'driver')
+            <a class="sr-action-card" href="{{ route('vehicle.edit') }}"><span>🚌</span><h3>Mi vehículo</h3><p>Actualiza la información del vehículo.</p></a><a class="sr-action-card" href="{{ route('requests.index') }}"><span>✉</span><h3>Solicitudes</h3><p>Gestiona tus solicitudes.</p></a>
+        @elseif(auth()->user()->role === 'student')
+            <a class="sr-action-card" href="{{ route('student.portal') }}"><span>🚌</span><h3>Mi ruta</h3><p>Consulta tu recorrido, acudiente y asistencias.</p></a>
+        @else
+            <a class="sr-action-card" href="{{ route('profile.edit') }}"><span>◎</span><h3>Mi perfil</h3><p>Consulta los datos de tu cuenta.</p></a>
+        @endif
+        </div>
+    </div></div>
+</x-app-layout>

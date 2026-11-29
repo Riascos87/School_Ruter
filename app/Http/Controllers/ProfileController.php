@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -47,6 +48,13 @@ class ProfileController extends Controller
         ]);
 
         $user = $request->user();
+
+        if ($user->role === 'administrator' && $user->status === 'active'
+            && User::query()->where('role', 'administrator')->where('status', 'active')->count() <= 1) {
+            return Redirect::route('profile.edit')->withErrors([
+                'password' => 'No puedes eliminar la única cuenta de administrador activa.',
+            ], 'userDeletion');
+        }
 
         Auth::logout();
 

@@ -1,0 +1,9 @@
+<x-app-layout>
+    <x-slot name="header"><h2 class="text-xl font-extrabold">Comunidad escolar</h2></x-slot>
+    <div class="py-8"><div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        @if(session('success'))<div class="mb-4 rounded-lg border border-green-200 bg-green-50 p-4 text-green-800">{{ session('success') }}</div>@endif
+        @if(session('error'))<div class="mb-4 rounded-lg border border-red-200 bg-red-50 p-4 text-red-800">{{ session('error') }}</div>@endif
+        <section class="sr-card overflow-x-auto"><table class="min-w-full text-sm"><thead class="bg-sky-50 text-left text-xs uppercase tracking-wide text-slate-600"><tr><th class="p-4">Persona</th><th class="p-4">Rol</th><th class="p-4">Documento</th><th class="p-4">Estado</th><th class="p-4">Acción</th></tr></thead><tbody class="divide-y divide-slate-100">@foreach($users as $user)<tr><td class="p-4 font-semibold">{{ $user->name }} {{ $user->last_name }}<small class="mt-1 block font-normal text-slate-500">{{ $user->email }}</small></td><td class="p-4 capitalize">{{ $user->role }}</td><td class="p-4">{{ $user->document }}</td><td class="p-4"><span class="rounded-full px-2 py-1 text-xs font-bold {{ $user->status === 'active' ? 'bg-green-100 text-green-700' : ($user->status === 'pending' ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-700') }}">{{ $user->status }}</span></td><td class="p-4">@if($user->role === 'administrator' && $user->status === 'pending')<form class="flex gap-2" method="POST" action="{{ route('community.status', $user) }}">@csrf @method('PATCH')<button class="font-bold text-green-700" name="status" value="active">Aprobar</button><button class="font-bold text-red-700" name="status" value="rejected">Rechazar</button></form>@else <span class="text-slate-400">Sin acción</span>@endif</td></tr>@endforeach</tbody></table></section>
+        <div class="mt-4">{{ $users->links() }}</div>
+    </div></div>
+</x-app-layout>

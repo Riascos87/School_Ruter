@@ -27,7 +27,7 @@ class AttendanceController extends Controller
 
         return view('attendance.index', [
             'routes' => $routes,
-            'students' => User::where('role', 'student')->whereHas('assignments', fn ($query) => $query->whereIn('school_route_id', $routeIds))->orderBy('name')->get(),
+            'students' => User::with('assignments')->where('role', 'student')->whereHas('assignments', fn ($query) => $query->whereIn('school_route_id', $routeIds))->orderBy('name')->get(),
             'attendances' => Attendance::with(['schoolRoute', 'student', 'recorder'])->whereIn('school_route_id', $routeIds)->latest('attendance_date')->paginate(20),
         ]);
     }
